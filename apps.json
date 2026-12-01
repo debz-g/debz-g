@@ -5,7 +5,7 @@
   {"name": "Morsel", "repo": "debz-g/Morsel", "org": "Personal", "role": "Creator", "what": "Offline calorie journal for Indian food: 11,500+ foods searchable in English, Bengali, Hindi and Kannada."},
   {"name": "Documents", "repo": "PVOT-OSS/PvotDocuments", "org": "PVOT OSS", "role": "Lead", "what": "Private, offline viewer for PDF, Word, Excel, slides and text."},
   {"name": "Exercise Timer", "repo": "debz-g/Exercise-Timer", "org": "Personal", "role": "Creator", "what": "Repeating interval timer that beeps with the screen off, plus a daily reminder. Built for my dad."},
-  {"name": "GoTasks", "repo": "debz-g/GoTasks", "org": "Personal", "role": "Creator", "what": "A calmer Android client for Google Tasks that stays in sync with Gmail and Calendar."},
+  {"name": "GoTasks", "repo": "debz-g/GoTasks", "org": "Personal", "role": "Creator", "what": "A calmer Android client for Google Tasks. Discontinued: the Tasks API can't store a due time, only a date."},
   {"name": "Bedrock", "repo": "Redfox-OSS/bedrock", "org": "Redfox OSS", "role": "Creator", "what": "The calm Compose design system behind the Redfox apps."},
   {"name": "Obsidian", "repo": "Redfox-OSS/obsidian", "org": "Redfox OSS", "role": "Creator", "what": "Bedrock's louder sibling: dark, neon, springy."}
 ]

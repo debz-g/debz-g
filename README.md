@@ -28,7 +28,7 @@
 | [**Morsel**](https://github.com/debz-g/Morsel)<br><sub>Personal · Creator</sub> | Offline calorie journal for Indian food: 11,500+ foods searchable in English, Bengali, Hindi and Kannada. | [v0.4.0](https://github.com/debz-g/Morsel/releases/tag/v0.4.0)<br><sub>updated 1 Dec 2026</sub> |
 | [**Documents**](https://github.com/PVOT-OSS/PvotDocuments)<br><sub>PVOT OSS · Lead</sub> | Private, offline viewer for PDF, Word, Excel, slides and text. | source only<br><sub>updated 19 Nov 2026</sub> |
 | [**Exercise Timer**](https://github.com/debz-g/Exercise-Timer)<br><sub>Personal · Creator</sub> | Repeating interval timer that beeps with the screen off, plus a daily reminder. Built for my dad. | [v1.4](https://github.com/debz-g/Exercise-Timer/releases/tag/v1.4)<br><sub>updated 1 Dec 2026</sub> |
-| [**GoTasks**](https://github.com/debz-g/GoTasks)<br><sub>Personal · Creator</sub> | A calmer Android client for Google Tasks that stays in sync with Gmail and Calendar. | source only<br><sub>updated 1 Dec 2026</sub> |
+| [**GoTasks**](https://github.com/debz-g/GoTasks)<br><sub>Personal · Creator</sub> | A calmer Android client for Google Tasks. Discontinued: the Tasks API can't store a due time, only a date. | source only<br><sub>updated 1 Dec 2026</sub> |
 | [**Bedrock**](https://github.com/Redfox-OSS/bedrock)<br><sub>Redfox OSS · Creator</sub> | The calm Compose design system behind the Redfox apps. | [v0.2.0](https://github.com/Redfox-OSS/bedrock/releases/tag/v0.2.0)<br><sub>updated 23 Nov 2026</sub> |
 | [**Obsidian**](https://github.com/Redfox-OSS/obsidian)<br><sub>Redfox OSS · Creator</sub> | Bedrock's louder sibling: dark, neon, springy. | [v2.0.0](https://github.com/Redfox-OSS/obsidian/releases/tag/v2.0.0)<br><sub>updated 18 Oct 2026</sub> |
 
