@@ -1,0 +1,8 @@
+{
+  "name": "render-city",
+  "private": true,
+  "type": "module",
+  "description": "Renders the Commit City stills used in the profile README from debayan.space.",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

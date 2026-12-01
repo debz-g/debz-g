@@ -1,0 +1,11 @@
+[
+  {"name": "Messages", "repo": "Redfox-OSS/messages-bedrock", "org": "Redfox OSS", "role": "Creator", "what": "SMS and MMS app with no internet permission. One-time codes as a live notification, scheduled sends, starred messages."},
+  {"name": "Alarmzy", "repo": "Redfox-OSS/Alarmzy-Bedrock", "org": "Redfox OSS", "role": "Creator", "what": "Alarm clock with alarm groups: switch Work or Gym alarms with one toggle. Timer and stopwatch with Live Updates."},
+  {"name": "LookPe", "repo": "debz-g/LookPe", "org": "Personal", "role": "Creator", "what": "Home-screen widget with the day's PhonePe Business collection, read from its notifications. Offline, encrypted backups."},
+  {"name": "Morsel", "repo": "debz-g/Morsel", "org": "Personal", "role": "Creator", "what": "Offline calorie journal for Indian food: 11,500+ foods searchable in English, Bengali, Hindi and Kannada."},
+  {"name": "Documents", "repo": "PVOT-OSS/PvotDocuments", "org": "PVOT OSS", "role": "Lead", "what": "Private, offline viewer for PDF, Word, Excel, slides and text."},
+  {"name": "Exercise Timer", "repo": "debz-g/Exercise-Timer", "org": "Personal", "role": "Creator", "what": "Repeating interval timer that beeps with the screen off, plus a daily reminder. Built for my dad."},
+  {"name": "GoTasks", "repo": "debz-g/GoTasks", "org": "Personal", "role": "Creator", "what": "A calmer Android client for Google Tasks that stays in sync with Gmail and Calendar."},
+  {"name": "Bedrock", "repo": "Redfox-OSS/bedrock", "org": "Redfox OSS", "role": "Creator", "what": "The calm Compose design system behind the Redfox apps."},
+  {"name": "Obsidian", "repo": "Redfox-OSS/obsidian", "org": "Redfox OSS", "role": "Creator", "what": "Bedrock's louder sibling: dark, neon, springy."}
+]
