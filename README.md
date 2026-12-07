@@ -18,15 +18,15 @@
 ### What I'm shipping
 
 <!-- LIVE:START -->
-<sub>Last push: **LookPe, Morsel, Exercise Timer and GoTasks** on 1 Dec 2026. Refreshed every Monday by [live.py](live.py).</sub>
+<sub>Last push: **Morsel and Documents** on 2 Dec 2026. Refreshed every Monday by [live.py](live.py).</sub>
 
 | App | What it is | Latest |
 |---|---|---|
 | [**Messages**](https://github.com/Redfox-OSS/messages-bedrock)<br><sub>Redfox OSS · Creator</sub> | SMS and MMS app with no internet permission. One-time codes as a live notification, scheduled sends, starred messages. | [v1.0.2](https://github.com/Redfox-OSS/messages-bedrock/releases/tag/v1.0.2)<br><sub>updated 23 Nov 2026</sub> |
 | [**Alarmzy**](https://github.com/Redfox-OSS/Alarmzy-Bedrock)<br><sub>Redfox OSS · Creator</sub> | Alarm clock with alarm groups: switch Work or Gym alarms with one toggle. Timer and stopwatch with Live Updates. | [v1.0.3](https://github.com/Redfox-OSS/Alarmzy-Bedrock/releases/tag/v1.0.3)<br><sub>updated 23 Nov 2026</sub> |
 | [**LookPe**](https://github.com/debz-g/LookPe)<br><sub>Personal · Creator</sub> | Home-screen widget with the day's PhonePe Business collection, read from its notifications. Offline, encrypted backups. | [v1.2.4](https://github.com/debz-g/LookPe/releases/tag/v1.2.4)<br><sub>updated 1 Dec 2026</sub> |
-| [**Morsel**](https://github.com/debz-g/Morsel)<br><sub>Personal · Creator</sub> | Offline calorie journal for Indian food: 11,500+ foods searchable in English, Bengali, Hindi and Kannada. | [v0.4.0](https://github.com/debz-g/Morsel/releases/tag/v0.4.0)<br><sub>updated 1 Dec 2026</sub> |
-| [**Documents**](https://github.com/PVOT-OSS/PvotDocuments)<br><sub>PVOT OSS · Lead</sub> | Private, offline viewer for PDF, Word, Excel, slides and text. | source only<br><sub>updated 19 Nov 2026</sub> |
+| [**Morsel**](https://github.com/debz-g/Morsel)<br><sub>Personal · Creator</sub> | Offline calorie journal for Indian food: 11,500+ foods searchable in English, Bengali, Hindi and Kannada. | [v0.5.0](https://github.com/debz-g/Morsel/releases/tag/v0.5.0)<br><sub>updated 2 Dec 2026</sub> |
+| [**Documents**](https://github.com/PVOT-OSS/PvotDocuments)<br><sub>PVOT OSS · Lead</sub> | Private, offline viewer for PDF, Word, Excel, slides and text. | source only<br><sub>updated 2 Dec 2026</sub> |
 | [**Exercise Timer**](https://github.com/debz-g/Exercise-Timer)<br><sub>Personal · Creator</sub> | Repeating interval timer that beeps with the screen off, plus a daily reminder. Built for my dad. | [v1.4](https://github.com/debz-g/Exercise-Timer/releases/tag/v1.4)<br><sub>updated 1 Dec 2026</sub> |
 | [**GoTasks**](https://github.com/debz-g/GoTasks)<br><sub>Personal · Creator</sub> | A calmer Android client for Google Tasks. Discontinued: the Tasks API can't store a due time, only a date. | source only<br><sub>updated 1 Dec 2026</sub> |
 | [**Bedrock**](https://github.com/Redfox-OSS/bedrock)<br><sub>Redfox OSS · Creator</sub> | The calm Compose design system behind the Redfox apps. | [v0.2.0](https://github.com/Redfox-OSS/bedrock/releases/tag/v0.2.0)<br><sub>updated 23 Nov 2026</sub> |
