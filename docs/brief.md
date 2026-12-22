@@ -47,6 +47,8 @@ The hero is now the Mount Fuji scene from debayan.space's phone page and link-pr
 an SVG in an `<img>` runs its own CSS animations.
 - **The loop (22s):** the last sun leaves the summit, the town's windows come on, then the light returns. The lake
   sways, and a ripple runs through the dot field from the summit. The role line rolls through three roles.
+- **The intro (once per load):** Crest, an original character, lands on the summit, charges and fires a blast that clears
+  to the name. Windblown violet hair, coral scarf, indigo coat with Fuji's snow line on the hem. Kept small on purpose.
 - **Phones** get a portrait crop through `<source media="(max-width: 640px)">`. The scene looks the same in both themes.
 - **Reduced motion** shows the sunlit photo, still.
 - **Rebuild:** `cd tools/fuji && npm install && npm run build` (ImageMagick, and the portfolio repo next to this one).

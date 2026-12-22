@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 640px)" srcset="assets/fuji-phone.svg">
-  <img src="assets/fuji-wide.svg" width="100%" alt="Debayan Ghosh Dastider, Android engineer in Bengaluru. Mount Fuji over a still lake. A small wanderer in a straw hat lands on the summit and fires a blue-white blast that fills the frame, and the name appears as it clears. Then the last sun leaves the summit, the town's windows come on, then the light returns.">
+  <img src="assets/fuji-wide.svg" width="100%" alt="Debayan Ghosh Dastider, Android engineer in Bengaluru. Mount Fuji over a still lake. A small warrior with windblown violet hair and a coral scarf lands on the summit and fires a blue-white blast that fills the frame, and the name appears as it clears. Then the last sun leaves the summit, the town's windows come on, then the light returns.">
 </picture>
 
 **Android engineer in Bengaluru, open to SDE 1–2 mobile roles.** I build apps that hold up in the wild: real-time audio, video calls and payments at [Artium Academy](https://artiumacademy.com), and open-source apps under **[Redfox OSS](https://github.com/Redfox-OSS)**. At **[PVOT OSS](https://github.com/PVOT-OSS)** I lead Documents and Equalizer.

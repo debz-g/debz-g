@@ -2,8 +2,8 @@
 // animated SVGs (GitHub strips CSS and JS from a README, but an <img> SVG keeps its own CSS animations).
 //   assets/fuji-wide.svg   desktop, 1280x632
 //   assets/fuji-phone.svg  narrow screens, 680x800
-// Once, on load: a small wanderer lands on the summit and fires a blue-white blast that fills the frame; the
-// name appears as it clears (hero() below, an original character).
+// Once, on load: Crest, a small windblown warrior, lands on the summit and fires a blue-white blast that
+// fills the frame; the name appears as it clears (crest() and hero() below, an original character).
 // Then the loop: the last sun leaves the summit, the town's windows come on, then the light returns.
 // Run: npm install && npm run build   (needs ImageMagick, and the portfolio repo next to this one)
 import { execFileSync } from 'node:child_process';
@@ -144,9 +144,36 @@ const rand = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
 const INTRO = 4.5; // seconds before the name; the loops start here too
 const LOOP = 22; // seconds: sun on the summit → dusk, windows on → sun again
 
-/* ---------- the intro: wanderer, charge, blast ---------- */
-function hero(W, H, peak, shore, size) {
-  const rnd = rand(41), k = size / 60, hy = peak.y - 20 * k; // the point between the palms
+/* ---------- the intro: Crest, charge, blast ---------- */
+// Drawn on a 400-unit grid: feet at (200, 404), the point between the palms at (200, 292), about 390 tall.
+function crest() {
+  const INK = '#17132e', COAT = '#3b4cab', CUFF = '#f3e7d2';
+  const p = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
+  const arm = (d, c, w) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 10}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  const eye = (x, s) => `<g transform="translate(${x} 172)"><path d="M-19-8Q0-24 19-10 21 16 2 20-19 18-19-8Z" fill="#fff"/><g stroke="none"><ellipse cx="${s * 3}" cy="2" rx="10" ry="14" fill="#1fa7a0"/><ellipse cx="${s * 3}" cy="3" rx="5" ry="8" fill="${INK}"/><circle cx="${s * 3 - 4}" cy="-5" r="4.500" fill="#fff"/></g></g>`;
+  const scarf = `<g class="hf">${p('M168 238Q100 224 66 252T-18 236Q8 262-10 286 42 292 78 278T172 262Z', 'url(#hcor)')}</g><g class="hf hf2">${p('M166 246Q112 256 92 292T34 318Q58 332 54 350 104 338 124 304T180 268Z', '#c92c44')}</g>`;
+  const legs = p('M168 330Q118 330 92 362L70 392H122L140 372Q170 372 196 350Z', '#262c60') + p('M212 330Q262 328 286 360L322 390H270L252 374Q226 368 200 350Z', '#262c60')
+    + p('M62 386H126L128 404H54Q52 392 62 386Z', '#c78b4e') + p('M268 386H328Q340 392 340 404H270Z', '#c78b4e');
+  const coat = p('M158 240Q200 226 244 240L262 330 278 362 240 350 222 366 200 350 178 366 160 350 122 362 140 330Z', COAT)
+    + `<path d="M136 338L152 322 164 334 180 316 200 338 220 316 236 334 248 322 264 338 273 357 240 346 222 361 200 345 178 361 160 346 127 357Z" fill="#f4f6ff" stroke="none"/>` + p('M176 236L200 282 224 236Z', CUFF);
+  const low = `<g class="hd">${arm('M160 260Q116 292 146 336', COAT, 34)}${arm('M150 338H186', CUFF, 22)}${p('M172 326Q200 318 228 330 232 348 200 352 174 350 172 326Z', '#e8b48c')}</g>`;
+  const high = `<g class="hu">${arm('M244 262Q300 262 280 240', COAT, 32)}${arm('M272 250L238 258', CUFF, 20)}${p('M170 260Q200 248 236 252 240 268 206 274 172 276 170 260Z', '#e8b48c')}</g>`;
+  const face = p('M124 176Q104 60 206 62 290 66 278 180L262 196H138Z', '#2a1b4d') + p('M128 172Q112 166 114 184T134 200ZM272 172Q288 166 286 184T266 200Z', '#dda079')
+    + p('M132 160Q134 232 200 244 266 232 268 160 266 112 200 110 134 112 132 160Z', 'url(#hskin)') + eye(164, 1) + eye(236, -1)
+    + `<path d="M138 143L183 158M262 143L217 158" fill="none" stroke="#2a1b4d" stroke-width="11"/>`
+    // the mouth opens as the charge builds
+    + `<g transform="translate(0 203)"><g class="hj"><path d="M178 2Q200-5 223 2 222 35 200 36T178 2Z" fill="#5a1428"/><path d="M182 3Q200-2 219 3L217 10Q200 6 184 10Z" fill="#fff" stroke="none"/><path d="M187 28Q200 15 214 28 200 38 187 28Z" fill="#ff7d86" stroke="none"/></g></g>`;
+  const hair = `<g class="hh">${p('M122 168Q96 84 156 46 214 8 292 30 352 44 384 14 382 66 332 84 366 88 384 76 364 118 304 114 318 124 332 124 300 146 262 126 216 104 176 126 150 140 142 170 132 160 122 168Z', 'url(#hhair)')}<path d="M142 118Q170 62 246 62 306 66 344 50M164 112Q204 82 262 90 300 98 330 92" fill="none" stroke="#b77be0" stroke-opacity=".7"/></g>`;
+  const band = p('M134 134Q200 108 270 136L268 150Q200 124 134 150Z', 'url(#hcor)') + p('M186 116L200 100 214 116 211 134H189Z', '#f4f6ff') + `<path d="M189 128L200 115 211 128 209 133H191Z" fill="${COAT}" stroke="none"/>`;
+  return {
+    svg: `<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${scarf}${legs}${coat}${low}${face}${hair}${band}${high}</g>`,
+    defs: `<linearGradient id="hskin" x2="0" y2="1"><stop stop-color="#d99a70"/><stop offset="1" stop-color="#f0c09a"/></linearGradient><linearGradient id="hhair" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#33205c"/><stop offset=".6" stop-color="#5f378f"/><stop offset="1" stop-color="#ff7a70"/></linearGradient><linearGradient id="hcor"><stop stop-color="#ff7a6e"/><stop offset="1" stop-color="#d92f45"/></linearGradient>
+<radialGradient id="hlit" gradientUnits="userSpaceOnUse" cx="200" cy="292" r="150"><stop stop-color="#8fe9ff" stop-opacity=".7"/><stop offset=".5" stop-color="#5cc4ff" stop-opacity=".22"/><stop offset="1" stop-color="#5cc4ff" stop-opacity="0"/></radialGradient>`,
+  };
+}
+// tall: Crest's height. size: the scale of the light around him, which stays bigger than he is.
+function hero(W, H, peak, shore, size, tall) {
+  const rnd = rand(41), C = crest(), k = tall / 390, foot = peak.y + 5, hy = foot - 112 * k; // the point between the palms
   const R = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - peak.x, y - hy)));
   // Wedges of light seen end-on, and sparks pulled in to the palms.
   const wedge = (count, r0, r1, spread) => Array.from({ length: count }, (_, i) => {
@@ -158,28 +185,26 @@ function hero(W, H, peak, shore, size) {
     const a = (i / 16) * 360 + rnd() * 16, d = size * (1.1 + rnd() * 1.3);
     return `<g transform="rotate(${n(a)})"><path class="hs" style="--d:${n(d)}px;animation-delay:${n(1.65 + rnd() * 1.05)}s" d="M0 0h${n(size * 0.16)}"/></g>`;
   }).join('');
-  const body = `<path d="M-7-20L-13 0h8l5-13 5 13h8L7-20Z" fill="#141a3d"/><path d="M-10-41Q0-46 10-41L13-14Q0-9-13-14Z" fill="#27316b"/><path d="M4-43 10-41 13-14 7-12Z" fill="#4a5cae"/><path d="M-11-22Q0-18 11-22L12-19Q0-15-12-19Z" fill="#e9dcc0"/>`;
-  // Big head, hat tipped back, glowing eyes and a battle shout; the mouth opens as the charge builds.
-  const head = `<path class="hf" d="M-7-39Q-22-44-32-37T-52-39Q-42-31-31-31T-8-33Z" fill="#FF535A"/><path d="M-24-57Q0-74 24-57Q0-49-24-57Z" fill="#7d5a35"/><path d="M-12-56Q-15-42-8-37H8Q15-42 12-56Z" fill="#231a2c"/><path d="M-10.500-55H10.500Q12-42 0-36.500-12-42-10.500-55Z" fill="#cf9670"/><path d="M-10-54-2-50.500M10-54 2-50.500" stroke="#231a2c" stroke-width="2" stroke-linecap="round"/><path d="M-8.500-50.500-2.500-48.500-3-46.500H-7.500ZM8.500-50.500 2.500-48.500 3-46.500H7.500Z" fill="#dff6ff"/><g transform="translate(0 -43.500)"><path class="hj" d="M-4.500 0H4.500Q4 6 0 6T-4.500 0Z" fill="#4a1220"/></g><path d="M-24-57Q0-66 24-57L3-77Q0-79-3-77Z" fill="#e2bd7c"/><path d="M6-62.500Q16-61 24-57L3-77Q1-78.500 0-78.300Z" fill="#f8e0ad"/><path d="M-10-37Q0-31 10-37L11-32Q0-26-11-32Z" fill="#FF535A"/>`;
-  const arm = (d, c) => `<path d="${d}" fill="none" stroke="#33408a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${c}`;
-  const hand = (x, y, q) => `<circle cx="${x}" cy="${y}" r="${q}" fill="#e2ab83"/>`;
   const css = `
 .h,.hc,.hx,.hb,.hw,.hg,.hn,.hv{opacity:0}
 .h{animation:hland .42s cubic-bezier(.5,0,.9,.6) 1s both,hgone .01s linear 3.8s forwards}
-@keyframes hland{from{opacity:0;transform:translateY(-${n(size * 2.4)}px)}25%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hland{from{opacity:0;transform:translateY(-${n(tall * 2.6)}px)}25%{opacity:1}to{opacity:1;transform:none}}
 @keyframes hgone{to{opacity:0}}
 .hq{animation:hsquash .34s cubic-bezier(.23,1,.32,1) 1.42s}
 @keyframes hsquash{0%{transform:scale(1.18,.74)}to{transform:none}}
-.hf{transform-origin:-7px -41px;animation:hflap .5s ease-in-out infinite alternate}
-@keyframes hflap{from{transform:rotate(-7deg)}to{transform:rotate(9deg) scaleX(1.1)}}
+.hf{transform-origin:170px 250px;animation:hflap .5s ease-in-out infinite alternate}
+.hf2{animation-duration:.62s}
+@keyframes hflap{from{transform:rotate(-7deg)}to{transform:rotate(8deg) scaleX(1.08)}}
+.hh{transform-origin:140px 130px;animation:hwind .7s ease-in-out infinite alternate}
+@keyframes hwind{from{transform:rotate(-1.5deg)}to{transform:rotate(2.5deg) scaleX(1.04)}}
+.hu,.hd{animation:hpart .16s cubic-bezier(.23,1,.32,1) 3.14s forwards}
+.hu{--p:-4px}.hd{--p:14px}
+@keyframes hpart{to{transform:translateY(var(--p))}}
 .hj{transform:scaleY(.25);animation:hjaw .5s cubic-bezier(.23,1,.32,1) 2.05s forwards}
 @keyframes hjaw{to{transform:none}}
 .hn{animation:hglow 1.3s cubic-bezier(.45,0,.55,1) 1.8s forwards,hclear .5s linear 3.9s forwards}
 .hv{animation:hshaft 1.1s cubic-bezier(.23,1,.32,1) 2.45s forwards,hgone .01s linear 3.8s forwards}
 @keyframes hshaft{0%{opacity:0;transform:rotate(-16deg) scale(.1)}to{opacity:1;transform:rotate(7deg) scale(1)}}
-.h1{animation:hgone .01s linear 3.2s forwards}
-.h2{opacity:0;animation:hon .01s linear 3.2s forwards}
-@keyframes hon{to{opacity:1}}
 .hp{opacity:0;animation:hpuff .8s cubic-bezier(.23,1,.32,1) 1.4s}
 @keyframes hpuff{0%{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.5,1)}}
 .hs{opacity:0;animation:hspark .55s cubic-bezier(.5,0,.9,.6) 1}
@@ -196,7 +221,7 @@ function hero(W, H, peak, shore, size) {
 .hx{animation:hrush 1.7s cubic-bezier(.2,.6,.4,1) 3.3s}
 .hy{animation-delay:3.55s}
 @keyframes hrush{0%{opacity:0;transform:scale(.03)}22%,50%{opacity:1}to{opacity:0;transform:scale(1.7)}}`;
-  const defs = `<radialGradient id="ho"><stop stop-color="#fff"/><stop offset=".3" stop-color="#f2fbff"/><stop offset=".48" stop-color="#8fd6ff" stop-opacity=".85"/><stop offset="1" stop-color="#3f8dff" stop-opacity="0"/></radialGradient>
+  const defs = `${C.defs}<radialGradient id="ho"><stop stop-color="#fff"/><stop offset=".3" stop-color="#f2fbff"/><stop offset=".48" stop-color="#8fd6ff" stop-opacity=".85"/><stop offset="1" stop-color="#3f8dff" stop-opacity="0"/></radialGradient>
 <radialGradient id="hk"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e6f7ff"/><stop offset=".78" stop-color="#a5dcff"/><stop offset=".9" stop-color="#56a8ff" stop-opacity=".8"/><stop offset="1" stop-color="#2f74ff" stop-opacity="0"/></radialGradient>
 <radialGradient id="hm" gradientUnits="userSpaceOnUse" cx="${peak.x}" cy="${n(hy)}" r="${n(R)}"><stop stop-color="#fff"/><stop offset=".4" stop-color="#e3f6ff"/><stop offset="1" stop-color="#a9dcff"/></radialGradient>
 <linearGradient id="hs"><stop stop-color="#7fd4ff" stop-opacity=".95"/><stop offset=".5" stop-color="#4aa8ff" stop-opacity=".5"/><stop offset="1" stop-color="#3a8cff" stop-opacity="0"/></linearGradient>
@@ -206,17 +231,18 @@ function hero(W, H, peak, shore, size) {
     return `<g transform="rotate(${a})"><path d="M0 0L${n(l)} ${n(-t)}V${n(t)}Z" fill="url(#hs)"/><path d="M0 0L${n(l * 0.8)} ${n(-t * 0.35)}V${n(t * 0.35)}Z" fill="url(#ht)"/></g>`; }).join('');
   const at = `translate(${peak.x} ${n(hy)})`, ry = n(2 * shore - hy);
   const svg = `<rect class="hn" width="${W}" height="${H}" fill="#04093a" fill-opacity=".62"/><g class="hg"><ellipse cx="${peak.x}" cy="${n(hy + size * 0.5)}" rx="${n(size * 4.6)}" ry="${n(size * 2.7)}" fill="url(#hl2)"/><ellipse cx="${peak.x}" cy="${ry}" rx="${n(size * 1.6)}" ry="${n(size * 1.5)}" fill="url(#hl2)"/></g>
-<g transform="translate(${peak.x} ${n(peak.y + 2)})"><g class="hp" fill="#eaf2ff"><ellipse cx="${n(-size * 0.4)}" rx="${n(size * 0.3)}" ry="${n(size * 0.07)}"/><ellipse cx="${n(size * 0.4)}" rx="${n(size * 0.3)}" ry="${n(size * 0.07)}"/></g>
-<g class="h"><g class="hq"><g transform="scale(${n(k)})">${body}${head}<g class="h1">${arm('M-9-36-17-25-7-20', hand(-6, -20, 3.4))}${arm('M9-36 17-25 7-20', hand(6, -20, 3.4))}</g><g class="h2">${arm('M-9-36-7-24', hand(-5, -21, 5.4))}${arm('M9-36 7-24', hand(5, -21, 5.4))}</g></g></g></g></g>
-<g transform="${at}"><g stroke="#d8f1ff" stroke-width="${n(1.8 * k)}" stroke-linecap="round">${sparks}</g><g class="hv">${shafts}</g><circle class="hc" r="${n(size * 0.4)}" fill="url(#ho)"/><circle class="hb" r="${n(R * 1.9)}" fill="url(#hk)"/></g>
+<g transform="${at}"><g class="hv">${shafts}</g></g>
+<g transform="translate(${peak.x} ${n(foot)})"><g class="hp" fill="#eaf2ff"><ellipse cx="${n(-tall * 0.4)}" rx="${n(tall * 0.3)}" ry="${n(tall * 0.07)}"/><ellipse cx="${n(tall * 0.4)}" rx="${n(tall * 0.3)}" ry="${n(tall * 0.07)}"/></g>
+<g class="h"><g class="hq"><g transform="scale(${k.toFixed(4)}) translate(-200 -404)">${C.svg}<circle class="hg" cx="200" cy="292" r="150" fill="url(#hlit)"/></g></g></g></g>
+<g transform="${at}"><g stroke="#d8f1ff" stroke-width="${n(size / 42)}" stroke-linecap="round">${sparks}</g><circle class="hc" r="${n(tall * 0.3)}" fill="url(#ho)"/><circle class="hb" r="${n(R * 1.9)}" fill="url(#hk)"/></g>
 <rect class="hw" width="${W}" height="${H}" fill="url(#hm)"/>
 <g transform="${at}"><path class="hx" fill="#5fb2ff" fill-opacity=".5" d="${wedge(26, R * 0.16, R, 0.018)}"/><path class="hx hy" fill="#fff" fill-opacity=".85" d="${wedge(22, R * 0.2, R, 0.022)}"/></g>`;
   return { css, defs, svg };
 }
 
-function scene({ name, W, H, scale, peak, wide, type, gap, size }) {
+function scene({ name, W, H, scale, peak, wide, type, gap, size, tall }) {
   const L = layers(name, W, H, scale, peak, wide, gap), rnd = rand(97);
-  const I = hero(W, H, peak, L.shore, size);
+  const I = hero(W, H, peak, L.shore, size, tall);
   // Water: strips get taller and sway further towards the viewer; the delay runs a slow swell through them.
   let strips = '', clips = '', y = L.shore + 7, i = 0;
   while (y < H) {
@@ -288,7 +314,7 @@ ${t(0.16, text(sat, 'Debayan', x - s.name * 0.05, y.name, s.name, '', -0.03).svg
 ${t(0.24, text(sat, 'Ghosh Dastider', x - s.name * 0.03, y.name + s.name * 1.04, s.name, '', -0.03).svg)}</g>
 <g fill="#fff">${t(0.34, ROLES.map((r, i) => `<g class="q${i ? '' : ' q1'}" style="animation-delay:${INTRO + 1 + i * 3.5}s">${text(sat, r, x, y.role, s.role).svg}</g>`).join(''))}</g>`;
 }
-scene({ name: 'fuji-wide', W: 1280, H: 632, scale: 0.72, peak: { x: 905, y: 156 }, wide: true, gap: 10, size: 78,
+scene({ name: 'fuji-wide', W: 1280, H: 632, scale: 0.72, peak: { x: 905, y: 156 }, wide: true, gap: 10, size: 52, tall: 56,
   type: block(56, { mark: 66, eye: 124, name: 189, role: 296 }, { mark: 28, eye: 19, name: 66, role: 27 }) });
-scene({ name: 'fuji-phone', W: 680, H: 800, scale: 0.63, peak: { x: 360, y: 385 }, wide: false, gap: 13, size: 96,
+scene({ name: 'fuji-phone', W: 680, H: 800, scale: 0.63, peak: { x: 360, y: 385 }, wide: false, gap: 13, size: 64, tall: 66,
   type: block(40, { mark: 70, eye: 138, name: 212, role: 336 }, { mark: 32, eye: 24, name: 72, role: 32 }) });
