@@ -40,3 +40,14 @@ The profile repo gets real code, a licence and CI: a small typed Python script r
 feeds and rewrites the live strip (last push, latest releases, CI status for each app). It has unit tests,
 and a weekly Action runs the tests and the refresh. Only Atom feeds and the public API, with no token in
 the repo.
+
+## Update, 22 Dec 2026: Mount Fuji replaces the city
+The hero is now the Mount Fuji scene from debayan.space's phone page and link-preview card, as an animated SVG
+(`tools/fuji/build.mjs` → `assets/fuji-wide.svg`, `assets/fuji-phone.svg`). GitHub strips CSS and JS from a README, but
+an SVG in an `<img>` runs its own CSS animations.
+- **The loop (22s):** the last sun leaves the summit, the town's windows come on, then the light returns. The lake
+  sways, and a ripple runs through the dot field from the summit. The role line rolls through three roles.
+- **Phones** get a portrait crop through `<source media="(max-width: 640px)">`. The scene looks the same in both themes.
+- **Reduced motion** shows the sunlit photo, still.
+- **Rebuild:** `cd tools/fuji && npm install && npm run build` (ImageMagick, and the portfolio repo next to this one).
+- **Photo:** a wallpaper from Wallhaven with no stated licence. It is not covered by this repo's licence.

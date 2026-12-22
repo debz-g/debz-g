@@ -1,10 +1,11 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/city-night.png">
-  <img src="assets/city-day.png" width="100%" alt="Debayan Ghosh Dastider, Android engineer. Behind the name, a small 3D city built from my last year of GitHub contributions: houses on quiet days, glass towers on the busiest ones.">
+  <source media="(max-width: 640px)" srcset="assets/fuji-phone.svg">
+  <img src="assets/fuji-wide.svg" width="100%" alt="Debayan Ghosh Dastider, Android engineer in Bengaluru. Mount Fuji at dusk over a still lake: the last sun leaves the summit, the town's windows come on, then the light returns.">
 </picture>
-<p align="right"><sub>My last year on GitHub as a city: one building per day, taller on busier days. Walk around it at <a href="https://debayan.space">debayan.space</a>.</sub></p>
 
-**Android engineer in Bengaluru, open to forward deployed engineer roles focused on mobile.** I build apps that hold up in the wild: real-time audio, video calls and payments at [Artium Academy](https://artiumacademy.com), and open-source apps under **[Redfox OSS](https://github.com/Redfox-OSS)**. At **[PVOT OSS](https://github.com/PVOT-OSS)** I lead Documents and Equalizer.
+**Android engineer in Bengaluru, open to SDE 1–2 mobile roles.** I build apps that hold up in the wild: real-time audio, video calls and payments at [Artium Academy](https://artiumacademy.com), and open-source apps under **[Redfox OSS](https://github.com/Redfox-OSS)**. At **[PVOT OSS](https://github.com/PVOT-OSS)** I lead Documents and Equalizer.
+
+[debayan.space](https://debayan.space) · [Resume](https://debayan.space/resume) · [LinkedIn](https://www.linkedin.com/in/debzexe) · [Medium](https://medium.com/@debz_exe) · [X](https://x.com/debz_exe) · [hello@debayan.space](mailto:hello@debayan.space)
 
 <p align="center">
   <a href="https://github.com/Redfox-OSS/messages-bedrock"><img src="assets/apps/messages.webp" width="15.6%" alt="Messages: inbox"></a>
@@ -41,5 +42,3 @@
 - **Kotlin and Jetpack Compose**, on two design systems I maintain: Bedrock (calm, frosted glass) and Obsidian (neon, springy).
 - **Private by default.** Messages, LookPe and Exercise Timer ship without the internet permission.
 - **Tested and released.** The badges above are live, and most apps ship an APK you can install today.
-
-**Elsewhere** [debayan.space](https://debayan.space) · [LinkedIn](https://www.linkedin.com/in/debzexe) · [Medium](https://medium.com/@debz_exe) · [X](https://x.com/debz_exe) · [hello@debayan.space](mailto:hello@debayan.space)
